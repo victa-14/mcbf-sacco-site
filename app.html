@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Busense SACCO App</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B4A31">
+<meta name="description" content="Masaka City Busense Farmers SACCO: services, loan calculator, news, AGM 2027 and contacts in one app.">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{--g:#0B4A31;--g2:#14684A;--y:#FFC72C;--yi:#1B1500;--bg:#FAF6EC;--card:#fff;--ink:#12201A;--mut:#5A6A61;--line:#E4E1D4;--sh:0 2px 10px rgba(20,40,30,.08);--bar:64px;--w:248px;color-scheme:light}
+@media (prefers-color-scheme:dark){:root{--bg:#0B1510;--card:#13231B;--ink:#EDF1EC;--mut:#A5B3AA;--line:#27392F;--sh:none;color-scheme:dark}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;min-height:100dvh}
+a{color:inherit}
+svg.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.top{position:sticky;top:0;z-index:20;background:var(--g);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;padding-top:calc(10px + env(safe-area-inset-top,0px))}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand img{width:40px;height:40px;border-radius:10px;background:#fff;flex:none}
+.brand b{display:block;font-size:15px;line-height:1.15}
+.brand small{display:block;font-size:11px;opacity:.8}
+.yb{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:999px;background:var(--y);color:var(--yi);font-weight:700;font-size:13px;line-height:1;font-family:inherit;cursor:pointer;text-decoration:none;white-space:nowrap}
+.yb:hover{filter:brightness(1.07)}
+.yb[hidden]{display:none}
+.yb svg.i{width:16px;height:16px}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+.nav a{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:var(--bar);font-size:11.5px;font-weight:600;color:var(--mut);text-decoration:none}
+.nav a[aria-current=page]{color:var(--g2)}
+.nav a[aria-current=page] svg{stroke:var(--g2);fill:rgba(255,199,44,.35)}
+@media (prefers-color-scheme:dark){.nav a[aria-current=page]{color:var(--y)}.nav a[aria-current=page] svg{stroke:var(--y)}}
+main{padding:16px 14px calc(var(--bar) + 28px + env(safe-area-inset-bottom,0px));max-width:980px;margin:0 auto}
+h1{font-size:clamp(24px,5vw,32px);line-height:1.15;margin:4px 0 6px}
+h2{font-size:18px;margin:22px 0 10px}
+.lead{color:var(--mut);margin:0 0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--sh)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}
+.grid .card h3{margin:8px 0 4px;font-size:16px}
+.grid .card p{margin:0;color:var(--mut);font-size:14.5px}
+.chip{display:inline-block;background:var(--y);color:var(--yi);font-weight:700;font-size:11px;line-height:1;letter-spacing:.05em;text-transform:uppercase;padding:5px 9px;border-radius:999px}
+.agm{background:linear-gradient(135deg,var(--g),var(--g2));color:#fff;border:0}
+.agm h2{margin:10px 0 4px;font-size:clamp(22px,5vw,28px)}
+.agm p{margin:0 0 12px;opacity:.92}
+.cd{display:flex;gap:8px;margin:12px 0}
+.cd div{flex:1;max-width:84px;background:rgba(255,255,255,.14);border-radius:12px;padding:8px 4px;text-align:center}
+.cd b{display:block;font-size:24px;line-height:1.1}
+.cd span{font-size:11px;opacity:.85}
+.acts{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(130px,1fr))}
+.act{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 8px;border-radius:14px;background:var(--card);border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:14px;text-align:center}
+.act svg{color:var(--g2)}
+@media (prefers-color-scheme:dark){.act svg{color:var(--y)}}
+.fld{display:block;margin:0 0 12px;font-weight:600;font-size:14px}
+.fld input,.fld select{display:block;width:100%;margin-top:5px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:6px}
+.res div{background:var(--bg);border-radius:12px;padding:10px;text-align:center}
+.res b{display:block;font-size:16px;overflow-wrap:anywhere}
+.res span{font-size:12px;color:var(--mut)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.news{display:grid;gap:12px}
+.news article h3{margin:8px 0 4px;font-size:17px}
+.news article p{margin:0;color:var(--mut)}
+.list{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.list li{display:flex;gap:12px;align-items:flex-start}
+.list svg{color:var(--g2);margin-top:2px}
+.foot{margin-top:26px;text-align:center;font-size:12px;color:var(--mut)}
+.foot a{color:var(--g2)}
+.foot small{display:block;font-size:10px;opacity:.75;margin-top:4px}
+section[hidden]{display:none}
+.two{display:grid;gap:12px;grid-template-columns:1fr}
+@media (min-width:900px){
+ .top{position:fixed;left:0;top:0;bottom:auto;width:var(--w);flex-direction:column;align-items:flex-start;padding:22px 18px;background:transparent;color:var(--ink);gap:14px;z-index:21}
+ .brand img{width:52px;height:52px}.brand b{font-size:17px}.brand small{color:var(--mut);opacity:1}
+ .nav{top:150px;bottom:auto;right:auto;width:var(--w);flex-direction:column;background:transparent;border:0;padding:0 12px}
+ .nav a{flex:none;flex-direction:row;justify-content:flex-start;gap:12px;min-height:46px;padding:0 14px;border-radius:12px;font-size:15px}
+ .nav a:hover{background:var(--card)}
+ .nav a[aria-current=page]{background:var(--g);color:#fff}.nav a[aria-current=page] svg{stroke:#fff;fill:none}
+ body::before{content:"";position:fixed;inset:0 auto 0 0;width:var(--w);border-right:1px solid var(--line);background:var(--card)}
+ main{margin-left:var(--w);max-width:none;padding:34px 40px 60px}main>section{max-width:920px}
+ .two{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:no-preference){section:not([hidden]){animation:in .25s ease}@keyframes in{from{opacity:0;transform:translateY(8px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></symbol>
+<symbol id="svc" viewBox="0 0 24 24"><path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"/></symbol>
+<symbol id="loan" viewBox="0 0 24 24"><path d="M12 2v20M17 6H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></symbol>
+<symbol id="news" viewBox="0 0 24 24"><path d="M4 5h14v14H4zM18 9h2v8a2 2 0 01-2 2M8 9h6M8 13h6"/></symbol>
+<symbol id="tel" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M3 21l1.6-4.8A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1zM9 9c0 3 3 6 6 6l1-1.5-2-1-1 .5c-1-.5-1.5-1-2-2l.5-1-1-2z"/></symbol>
+<symbol id="pin" viewBox="0 0 24 24"><path d="M12 21s7-6 7-11a7 7 0 10-14 0c0 5 7 11 7 11zM12 12a2 2 0 100-4 2 2 0 000 4z"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 00-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="dl" viewBox="0 0 24 24"><path d="M12 3v12M7 11l5 5 5-5M5 21h14"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><path d="M4 6h16v14H4zM4 10h16M8 3v4M16 3v4"/></symbol>
+<symbol id="web" viewBox="0 0 24 24"><path d="M12 3a9 9 0 100 18 9 9 0 000-18zM3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+</defs></svg>
+
+<header class="top">
+  <div class="brand"><img src="icons/icon-192.png" alt="" width="40" height="40"><div><b>Busense SACCO</b><small>Let’s grow together</small></div></div>
+  <button type="button" class="yb" id="inst" hidden><svg class="i"><use href="#dl"/></svg>Install app</button>
+</header>
+
+<nav class="nav" aria-label="Main">
+  <a href="#home" data-v="home"><svg class="i"><use href="#home"/></svg><span>Home</span></a>
+  <a href="#services" data-v="services"><svg class="i"><use href="#svc"/></svg><span>Services</span></a>
+  <a href="#loans" data-v="loans"><svg class="i"><use href="#loan"/></svg><span>Loans</span></a>
+  <a href="#news" data-v="news"><svg class="i"><use href="#news"/></svg><span>News</span></a>
+  <a href="#contact" data-v="contact"><svg class="i"><use href="#tel"/></svg><span>Contact</span></a>
+</nav>
+
+<main id="main">
+<section id="v-home" data-v="home">
+  <h1>Welcome, member</h1>
+  <p class="lead">Save securely, borrow affordably and grow together.</p>
+  <div class="card agm">
+    <span class="chip">New</span>
+    <h2>Full Day AGM 2027</h2>
+    <p>Join us on Saturday, 23rd January 2027.</p>
+    <div class="cd" id="cd" aria-live="polite"><div><b>--</b><span>Days</span></div><div><b>--</b><span>Hours</span></div><div><b>--</b><span>Mins</span></div></div>
+    <a class="yb" id="calbtn" target="_blank" rel="noopener noreferrer" href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Full+Day+AGM+2027+-+Masaka+City+Busense+Farmers+SACCO&dates=20270123/20270124&location=Kyanjale,+Masaka+City"><svg class="i"><use href="#cal"/></svg>Add to calendar</a>
+  </div>
+  <h2>Quick actions</h2>
+  <div class="acts">
+    <a class="act" href="tel:+256702093833"><svg class="i"><use href="#tel"/></svg>Call us</a>
+    <a class="act" href="https://wa.me/256702093833" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>
+    <a class="act" href="#loans"><svg class="i"><use href="#loan"/></svg>Loan calculator</a>
+    <a class="act" href="https://www.google.com/maps/search/?api=1&query=Kyanjale+Masaka+City+Uganda" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#pin"/></svg>Directions</a>
+  </div>
+  <h2>Why members choose us</h2>
+  <div class="grid">
+    <div class="card"><h3>Loans up to UGX 10,000,000</h3><p>Quick processing and flexible repayment.</p></div>
+    <div class="card"><h3>Open an account with UGX 10,000</h3><p>Regular and school fees savings.</p></div>
+    <div class="card"><h3>Shares at UGX 5,000 each</h3><p>Own part of the SACCO and earn dividends.</p></div>
+  </div>
+</section>
+
+<section id="v-services" data-v="services" hidden>
+  <h1>What we offer</h1>
+  <p class="lead">Everything you need to save, borrow and handle daily money matters in one place at Kyanjale.</p>
+  <div class="grid">
+    <div class="card"><span class="chip">Savings</span><h3>Secure savings</h3><p>Regular savings and school fees savings. Account opening UGX 10,000. Withdrawal charge UGX 1,000.</p></div>
+    <div class="card"><span class="chip">Loans</span><h3>Affordable loans</h3><p>Quick processing and flexible repayment. Borrow up to UGX 10,000,000.</p></div>
+    <div class="card"><span class="chip">Shares</span><h3>Buy shares</h3><p>Grow together and earn dividends. UGX 5,000 per share.</p></div>
+    <div class="card"><span class="chip">Mobile money</span><h3>MTN and Airtel Money</h3><p>Cash in and cash out, payments and transfers.</p></div>
+    <div class="card"><span class="chip">Agent banking</span><h3>Banking made easier</h3><p>Cash deposits and withdrawals, balance inquiry, mini statements, fund transfers and float sales.</p></div>
+    <div class="card"><span class="chip">Stationery</span><h3>Printing and more</h3><p>Photocopying, scanning, laminating, typing services and office supplies.</p></div>
+  </div>
+</section>
+
+<section id="v-loans" data-v="loans" hidden>
+  <h1>Loans</h1>
+  <p class="lead">Simple requirements, quick processing and flexible repayment. Try the calculator.</p>
+  <div class="two">
+    <div class="card">
+      <label class="fld">Loan amount (UGX)<input id="amt" type="number" inputmode="numeric" min="100000" max="10000000" step="50000" value="1000000"></label>
+      <label class="fld">Repayment period<select id="mon"><option value="3">3 months</option><option value="6" selected>6 months</option><option value="12">12 months</option><option value="18">18 months</option><option value="24">24 months</option></select></label>
+      <label class="fld">Membership<select id="rate"><option value="2">Subscribed member: 2% a month</option><option value="3">Non-subscribed member: 3% a month</option></select></label>
+      <div class="res" aria-live="polite"><div><b id="r1">-</b><span>Monthly payment</span></div><div><b id="r2">-</b><span>Total interest</span></div><div><b id="r3">-</b><span>Total to repay</span></div></div>
+      <p class="note">Estimate on a reducing balance. Final terms are confirmed at our counter. The loan ceiling is UGX 10,000,000.</p>
+    </div>
+    <div>
+      <div class="grid" style="grid-template-columns:1fr">
+        <div class="card"><h3>Individual / personal loan</h3><p>For a member’s personal or household needs.</p></div>
+        <div class="card"><h3>Agricultural loans</h3><p>Financing for farming activities, to invest and grow income.</p></div>
+        <div class="card"><h3>Green / environmental loans</h3><p>Financing for activities that protect the environment.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="v-news" data-v="news" hidden>
+  <h1>News and updates</h1>
+  <p class="lead">The latest from the SACCO.</p>
+  <div class="news" id="news">
+    <article class="card agm"><span class="chip">New</span><h2>Full Day AGM 2027</h2><p>Join us for our Full Day AGM 2027 on Saturday, 23rd January 2027.</p></article>
+  </div>
+  <p class="note" id="newsnote">Loading updates…</p>
+</section>
+
+<section id="v-contact" data-v="contact" hidden>
+  <h1>Visit us</h1>
+  <p class="lead">Come to our counter in Kyanjale, or call to ask about membership, loans and services.</p>
+  <div class="card"><ul class="list">
+    <li><svg class="i"><use href="#pin"/></svg><div><b>Address</b><br>Kyanjale, Masaka City, off Masaka-Kyotera Rd, 1 km along Kyanjale-Bukoto Rd</div></li>
+    <li><svg class="i"><use href="#clock"/></svg><div><b>Hours</b><br>9:00 am to 5:00 pm</div></li>
+    <li><svg class="i"><use href="#tel"/></svg><div><b>Phone</b><br><a href="tel:+256702093833">+256 702 093 833</a> · <a href="tel:+256753697654">+256 753 697 654</a></div></li>
+    <li><svg class="i"><use href="#mail"/></svg><div><b>Email</b><br><a href="mailto:masakacitybusensefarmerssacco@gmail.com" style="overflow-wrap:anywhere">masakacitybusensefarmerssacco@gmail.com</a></div></li>
+  </ul></div>
+  <div class="acts" style="margin-top:14px">
+    <a class="act" href="tel:+256702093833"><svg class="i"><use href="#tel"/></svg>Call now</a>
+    <a class="act" href="https://wa.me/256702093833" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#wa"/></svg>WhatsApp</a>
+    <a class="act" href="https://www.google.com/maps/search/?api=1&query=Kyanjale+Masaka+City+Uganda" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#pin"/></svg>Open in Maps</a>
+    <a class="act" href="https://www.facebook.com/share/199MhKampZ/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><svg class="i"><use href="#fb"/></svg>Follow us</a>
+    <a class="act" href="index.html"><svg class="i"><use href="#web"/></svg>Full website</a>
+  </div>
+</section>
+
+<div class="foot">© 2026 Masaka City Busense Farmers SACCO<small><a href="https://victadesignz.com" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:none">Managed by victadesignz.com</a></small></div>
+</main>
+
+<dialog id="hp" style="border:0;border-radius:18px;padding:22px;max-width:min(92vw,400px);background:var(--card);color:var(--ink)">
+  <h2 style="margin:0 0 10px">Install our app</h2><ol id="hs" style="padding-left:20px;margin:0 0 16px"></ol>
+  <button type="button" class="yb" id="hx">Got it</button>
+</dialog>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},API="https://admin.mcbfsacco.org";
+/* ---- tabs (hash routing) ---- */
+var tabs=[].slice.call(document.querySelectorAll(".nav a")),views=[].slice.call(document.querySelectorAll("main>section"));
+function route(){var v=(location.hash||"#home").slice(1);if(!$("v-"+v))v="home";
+ views.forEach(function(s){s.hidden=s.dataset.v!==v});
+ tabs.forEach(function(a){if(a.dataset.v===v)a.setAttribute("aria-current","page");else a.removeAttribute("aria-current")});
+ window.scrollTo(0,0);document.title=(v==="home"?"":v[0].toUpperCase()+v.slice(1)+" · ")+"Busense SACCO"}
+window.addEventListener("hashchange",route);route();
+/* ---- AGM countdown (23 Jan 2027, East Africa Time) ---- */
+var T=Date.parse("2027-01-23T00:00:00+03:00");
+function tick(){var d=T-Date.now(),c=$("cd"),b=c.querySelectorAll("b");
+ if(d<=0){c.innerHTML='<div style="max-width:none"><b style="font-size:18px">AGM day is here</b></div>';return clearInterval(iv)}
+ b[0].textContent=Math.floor(d/864e5);b[1].textContent=Math.floor(d%864e5/36e5);b[2].textContent=Math.floor(d%36e5/6e4)}
+var iv=setInterval(tick,30000);tick();
+/* ---- loan calculator ---- */
+function fmt(n){return "UGX "+Math.round(n).toLocaleString("en-US")}
+function calc(){var P=Math.min(Math.max(+$("amt").value||0,0),1e7),n=+$("mon").value,r=+$("rate").value/100,m=P?P*r/(1-Math.pow(1+r,-n)):0;
+ $("r1").textContent=P?fmt(m):"-";$("r2").textContent=P?fmt(m*n-P):"-";$("r3").textContent=P?fmt(m*n):"-"}
+["amt","mon","rate"].forEach(function(i){$(i).addEventListener("input",calc)});calc();
+/* ---- news from the admin system, with offline copy ---- */
+function tx(v){return v&&typeof v==="object"?(v.en||v[Object.keys(v)[0]]||""):(v||"")}
+function show(items){var box=$("news");[].slice.call(box.querySelectorAll(".dyn")).forEach(function(e){e.remove()});
+ items.forEach(function(n){var a=document.createElement("article");a.className="card dyn";
+  var t=document.createElement("span");t.className="chip";t.textContent=tx(n.tag)||"News";
+  var h=document.createElement("h3");h.textContent=tx(n.title);var p=document.createElement("p");p.textContent=tx(n.text);
+  a.append(t,h,p);box.append(a)});$("newsnote").textContent=items.length?"":"No other updates right now."}
+try{var c=JSON.parse(localStorage.getItem("sacco-content")||"null");if(c&&c.news)show(c.news)}catch(e){}
+fetch(API+"/api/content").then(function(r){return r.ok?r.json():Promise.reject()}).then(function(d){if(d&&d.news){show(d.news);try{localStorage.setItem("sacco-content",JSON.stringify(d))}catch(e){}}})
+ .catch(function(){if(!$("news").querySelector(".dyn"))$("newsnote").textContent="Updates are not available offline right now."});
+/* ---- install ---- */
+var btn=$("inst"),dp=null,sa=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true,
+ ios=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+if(!sa)btn.hidden=false;
+addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e});
+addEventListener("appinstalled",function(){btn.hidden=true;dp=null});
+btn.addEventListener("click",function(){if(dp){dp.prompt();dp.userChoice.then(function(){dp=null}).catch(function(){});return}
+ var s=ios?["Tap the Share button in Safari.","Choose \u201cAdd to Home Screen\u201d.","Tap \u201cAdd\u201d."]:["Open your browser menu.","Choose \u201cInstall app\u201d or \u201cAdd to Home screen\u201d.","Confirm to finish."],o=$("hs");
+ o.innerHTML="";s.forEach(function(t){var l=document.createElement("li");l.textContent=t;o.append(l)});$("hp").showModal()});
+$("hx").addEventListener("click",function(){$("hp").close()});
+if("serviceWorker" in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})});
+})();
+</script>
+</body>
+</html>

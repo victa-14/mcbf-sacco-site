@@ -1,0 +1,50 @@
+{
+  "name": "Masaka City Busense Farmers SACCO",
+  "short_name": "Busense SACCO",
+  "description": "Save securely, borrow affordably and grow together.",
+  "start_url": "app.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#0B4A31",
+  "icons": [
+    {
+      "src": "icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "./app.html",
+  "categories": [
+    "finance",
+    "business"
+  ],
+  "orientation": "any",
+  "shortcuts": [
+    {
+      "name": "Loan calculator",
+      "url": "app.html#loans"
+    },
+    {
+      "name": "News and AGM",
+      "url": "app.html#news"
+    },
+    {
+      "name": "Contact us",
+      "url": "app.html#contact"
+    }
+  ]
+}
